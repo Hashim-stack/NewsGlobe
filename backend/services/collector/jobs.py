@@ -4,7 +4,7 @@ from psycopg.types.json import Jsonb
 from common import db
 from common.rpc import call
 
-from . import collect, digest
+from . import collect
 
 
 def enqueue(type_, payload=None, user_id=None, retry_of=None):
@@ -28,8 +28,6 @@ def _execute(job):
         if status == "failed":
             raise RuntimeError("Processing failed; see error log")
         return {"status": status}
-    if job["type"] == "send_digest":
-        return digest.send_all()
     if job["type"] == "retrain_model":
         meta = call("classifier", "train", timeout=3600, **p)
         return {"version": meta["version"], "accuracy": meta["metrics"]["accuracy"]}
@@ -53,8 +51,6 @@ def run_next():
 
 def schedule_due():
     """Queue a full collection when the configured interval has passed (0 disables it)."""
-    if digest.due() and not db.one("SELECT 1 FROM jobs WHERE type='send_digest' AND status IN ('queued','running')"):
-        enqueue("send_digest")
     minutes = int(db.setting("collect_interval_minutes", 30))
     if minutes > 0 and not db.one("""SELECT 1 FROM jobs WHERE (type='collect_all' AND created_at > now() - make_interval(mins=>%s))
                                     OR (type LIKE 'collect%%' AND status IN ('queued','running'))""", (minutes,)):

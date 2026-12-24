@@ -1,6 +1,44 @@
-# NewsGlobe: multi-country news aggregation
+# NewsGlobe
 
-Readers choose countries; every page, API and recommendation follows that choice.
+A multi-country news aggregator. Readers pick the countries they care about, and the homepage, search and
+recommendations follow that choice.
+
+![Python](https://img.shields.io/badge/Python-3.10--3.13-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688)
+![React](https://img.shields.io/badge/React-19-61dafb) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-336791)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-CNN-ff6f00)
+
+## Features
+
+**For readers**
+- Choose several countries with a searchable picker, and change them any time
+- Homepage sections for each chosen country, plus country and category pages
+- "Compare coverage" shows how different publishers report the same story
+- Recommendations and bookmarks
+- Newspaper view, dark mode, Hindi interface, installable app
+- Secure accounts
+
+**Behind the scenes**
+- RSS collection that separates where a publisher is from and what a story is about
+- Duplicate detection with TF-IDF and cosine similarity
+- A TensorFlow text CNN for World, Sports, Business and Technology
+  (92.21% accuracy on the held-out AG News test set, which is not the same as accuracy on live feeds)
+- Old news is deleted automatically, so a small database does not fill up
+
+**For administrators**
+- Review window: new stories publish after 10 minutes unless hidden or deleted
+- Manage users, articles, sources, countries and models
+- Analytics, service monitoring, job history and audit logs
+
+**Also:** a "Free Palestine" link in the top navigation.
+
+## Tech stack
+| Layer | Tools |
+|---|---|
+| Frontend | React, Material UI, React Router, Axios, Vite |
+| Backend | Python, FastAPI, JSON-RPC 2.0 services |
+| Database | PostgreSQL (Neon) |
+| Machine learning | TensorFlow (training), NumPy (predictions), scikit-learn |
+| Security | JWT in HttpOnly cookies, CSRF header, bcrypt, role checks on the server |
 
 ## Architecture
     React (MUI, Router, Axios) -> API Gateway :8000 (FastAPI, REST, auth, RBAC)
@@ -22,7 +60,7 @@ marked *domestic*, and that is recorded as `method='domestic_feed'`.
         python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
         pip install -r requirements.txt
         python cli.py migrate
-        python cli.py seed                  # 249 ISO countries, 32 feeds (all inactive)
+        python cli.py seed                  # 249 ISO countries, 35 feeds (all inactive)
         python cli.py create-admin --email you@yourdomain.com     # prompts for a password
         python cli.py verify-sources        # activates only the feeds that respond with valid entries
 
@@ -50,7 +88,12 @@ The target database is **wiped**; its URL must contain `test`. Never point it at
 News older than `Keep news for (days)` (Admin > Settings, default 30) is deleted automatically, with old logs.
 Saved articles are kept. Set 0 to keep everything.
 
-## Small hosts (Render free)
+## Deploy free on Render
+1. Push this repository to GitHub.
+2. In Render choose **New > Blueprint** and select the repository.
+3. Set `DATABASE_URL` (Neon connection string).
+4. Run `create-admin` and `verify-sources` from your own computer against the same database.
+
 `render.yaml` runs everything in one process (`backend/single.py`) with `requirements-lite.txt`, which has no
 TensorFlow. Classification works; retraining must be done on your own computer.
 
@@ -75,11 +118,11 @@ TensorFlow. Classification works; retraining must be done on your own computer.
 - Retraining runs on the collector's job worker, so collection waits until it finishes.
 - Reading time covers this site's article page only, not time spent on the publisher's site.
 
-## Email, digest and languages
-- Set the `SMTP_*`, `MAIL_FROM` and `APP_URL` values in `.env` to send real email. Without `SMTP_HOST`, verification,
-  reset links and digests are only printed in the server terminal: fine on your own computer, not on a public server.
-- The digest goes to users who confirmed their email and switched it on, once a day after `digest_hour_utc`
-  (Admin > Settings), while the collector is running.
+## Forgotten passwords
+The app sends no email. Reset a password from a computer connected to the database:
+`python cli.py reset-password --email someone@example.com`
+
+## Languages
 - Hindi: countries in Hindi headlines are detected and duplicates are compared within Hindi. The CNN is English only,
   so Hindi stories are uncategorised unless their feed has a category.
 - The app can be installed from the browser on `localhost` or over HTTPS.

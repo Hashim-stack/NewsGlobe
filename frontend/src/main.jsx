@@ -2,7 +2,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/source-serif-4";
 import "flag-icons/css/flag-icons.min.css";
 import "./styles.css";
-import { Alert, Button, Container, CssBaseline, ThemeProvider, Typography } from "@mui/material";
+import { Container, CssBaseline, ThemeProvider, Typography } from "@mui/material";
 import { lazy, StrictMode, Suspense, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useParams, useSearchParams } from "react-router-dom";
@@ -14,9 +14,8 @@ import { Auth, Onboarding, Profile } from "./pages/Account";
 import Article from "./pages/Article";
 import Countries, { CountryPage } from "./pages/Countries";
 import Home from "./pages/Home";
-import { api } from "./api";
 import { ColorMode } from "./mode";
-import { Compare, Coverage, Forgot, Reset, Saved, Unsubscribe, Verify } from "./pages/More";
+import { Compare, Coverage, Saved } from "./pages/More";
 import { makeTheme } from "./theme";
 
 const Admin = lazy(() => import("./admin/Admin"));
@@ -34,18 +33,12 @@ function Search() {
 }
 
 function Site() {
-  const { user, notify, fail } = useApp();
+  const { user } = useApp();
   if (user && !user.onboarded && window.location.pathname === "/") return <Navigate to="/onboarding" replace />;
   return (
     <>
       <Header />
       <Container maxWidth="lg" component="main" sx={{ pb: 6 }}>
-        {user && !user.email_verified && (
-          <Alert severity="info" sx={{ mt: 2 }} action={<Button color="inherit" size="small"
-            onClick={() => api.post("/auth/resend").then(() => notify("Confirmation email sent"), fail)}>Send again</Button>}>
-            Confirm your email address using the link we sent to {user.email}.
-          </Alert>
-        )}
         <Outlet />
       </Container>
     </>
@@ -74,10 +67,6 @@ function Root() {
           <Route path="/saved" element={<Saved />} />
           <Route path="/compare" element={<Compare />} />
           <Route path="/article/:id/compare" element={<Coverage />} />
-          <Route path="/forgot-password" element={<Forgot />} />
-          <Route path="/reset-password" element={<Reset />} />
-          <Route path="/verify" element={<Verify />} />
-          <Route path="/unsubscribe" element={<Unsubscribe />} />
           <Route path="*" element={<Title>Page not found</Title>} />
         </Route>
       </Routes>

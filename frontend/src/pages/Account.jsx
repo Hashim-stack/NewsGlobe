@@ -35,7 +35,6 @@ export function Auth({ mode }) {
       {field("email", "Email", "email")}
       {field("password", "Password", "password", register ? "At least 10 characters, not only letters or only numbers" : "")}
       <Button type="submit" variant="contained" disabled={busy}>{register ? "Create account" : "Sign in"}</Button>
-      {!register && <Link className="textlink" to="/forgot-password">Forgot your password?</Link>}
       <Link className="textlink" to={register ? "/login" : "/register"}>{register ? "I already have an account" : "Create an account"}</Link>
     </Stack>
   );
@@ -123,8 +122,6 @@ export function Profile() {
       <Stack>
         <FormControlLabel label="International discovery: also recommend news outside my countries"
           control={<Switch checked={user.intl_discovery} onChange={(e) => save({ intl_discovery: e.target.checked })} />} />
-        <FormControlLabel label={user.email_verified ? "Daily email digest of my top stories" : "Daily email digest (confirm your email first)"}
-          control={<Switch checked={user.digest} disabled={!user.email_verified} onChange={(e) => save({ digest: e.target.checked })} />} />
         <FormControlLabel label="Newspaper layout" control={<Switch checked={user.newspaper_view} onChange={(e) => save({ newspaper_view: e.target.checked })} />} />
       </Stack>
       <CountryDialog open={editing} onClose={() => setEditing(false)} />

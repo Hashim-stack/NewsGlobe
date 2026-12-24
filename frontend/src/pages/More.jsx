@@ -1,64 +1,9 @@
-import { Alert, Box, Button, Pagination, Stack, TextField, Typography } from "@mui/material";
+import { Box, Pagination, Typography } from "@mui/material";
 import { useState } from "react";
-import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
-import { api, errorText } from "../api";
+import { Navigate, useParams } from "react-router-dom";
 import { ArticleCard, CardGrid } from "../components/articles";
 import { Async, Empty, useFetch } from "../components/common";
 import { useApp } from "../context";
-
-/** A small form that posts once and shows the outcome. */
-function Action({ title, children, button, run, done }) {
-  const [state, setState] = useState({});
-  const submit = async (e) => {
-    e.preventDefault();
-    setState({ busy: true });
-    try { await run(); setState({ ok: true }); } catch (err) { setState({ error: errorText(err) }); }
-  };
-  return (
-    <Stack component="form" onSubmit={submit} spacing={2} sx={{ maxWidth: 420, mx: "auto", py: 6 }}>
-      <Typography variant="h1">{title}</Typography>
-      {state.error && <Alert severity="error">{state.error}</Alert>}
-      {state.ok ? <><Alert severity="success">{done}</Alert><Link className="textlink" to="/login">Go to sign in</Link></>
-        : <>{children}<Button type="submit" variant="contained" disabled={state.busy}>{button}</Button></>}
-    </Stack>
-  );
-}
-
-export function Forgot() {
-  const [email, setEmail] = useState("");
-  return (
-    <Action title="Reset your password" button="Send reset link" run={() => api.post("/auth/forgot", { email })}
-      done="If an account exists for that email, a reset link is on its way. It works for 1 hour.">
-      <TextField required type="email" label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-    </Action>
-  );
-}
-
-export function Reset() {
-  const token = useSearchParams()[0].get("token") || "";
-  const [password, setPassword] = useState("");
-  const { refresh } = useApp();
-  return (
-    <Action title="Choose a new password" button="Save password" done="Password changed. Sign in with the new one."
-      run={async () => { await api.post("/auth/reset", { token, password }); await refresh(); }}>
-      <TextField required type="password" autoComplete="new-password" label="New password" value={password}
-        helperText="At least 10 characters, not only letters or only numbers" onChange={(e) => setPassword(e.target.value)} />
-    </Action>
-  );
-}
-
-export function Verify() {
-  const token = useSearchParams()[0].get("token") || "";
-  const { refresh } = useApp();
-  return <Action title="Confirm your email" button="Confirm email" done="Email confirmed."
-    run={async () => { await api.post("/auth/verify", { token }); await refresh(); }} />;
-}
-
-export function Unsubscribe() {
-  const token = useSearchParams()[0].get("token") || "";
-  return <Action title="Stop the daily digest" button="Unsubscribe" done="You will not receive the digest any more."
-    run={() => api.post("/auth/unsubscribe", { token })} />;
-}
 
 function Paged({ title, url, empty, intro }) {
   const [page, setPage] = useState(1);

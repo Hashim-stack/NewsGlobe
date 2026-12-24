@@ -1,9 +1,7 @@
-import re
-
 from conftest import FEEDS, PASSWORD, rss
 
-from common import db, mailer
-from services.collector import digest, geo, jobs
+from common import db
+from services.collector import geo, jobs
 
 
 def test_removed_country(client, make_user):
@@ -14,45 +12,13 @@ def test_removed_country(client, make_user):
     assert client().get("/api/news/country/palestine").status_code == 200
 
 
-def capture(monkeypatch):
-    sent = []
-    monkeypatch.setattr(mailer, "send", lambda to, subject, body: sent.append((to, subject, body)))
-    return sent
-
-
-def token(sent):
-    return re.search(r"token=([\w.\-]+)", sent[-1][2]).group(1)
-
-
-def test_verify_and_reset(client, monkeypatch):
-    sent, c = capture(monkeypatch), client()
-    c.post("/api/auth/register", json={"name": "V", "email": "v@example.com", "password": PASSWORD})
-    assert c.get("/api/auth/me").json()["email_verified"] is False
-    t = token(sent)
-    assert c.post("/api/auth/verify", json={"token": t}).status_code == 200
-    assert c.post("/api/auth/verify", json={"token": t}).status_code == 422  # single use
-    assert c.get("/api/auth/me").json()["email_verified"] is True
-
-    before = len(sent)
-    a = c.post("/api/auth/forgot", json={"email": "nobody@example.com"})
-    b = c.post("/api/auth/forgot", json={"email": "v@example.com"})
-    assert a.json() == b.json() and len(sent) == before + 1  # does not reveal which accounts exist
-    t = token(sent)
-    assert c.post("/api/auth/reset", json={"token": t, "password": "short"}).status_code == 422
-    assert c.post("/api/auth/reset", json={"token": t, "password": "brand-new-pass-2"}).status_code == 200
-    assert c.get("/api/auth/me").status_code == 401  # old session ended
-    assert c.post("/api/auth/reset", json={"token": t, "password": "brand-new-pass-3"}).status_code == 422
-    assert c.post("/api/auth/login", json={"email": "v@example.com", "password": "brand-new-pass-2"}).status_code == 200
-
-
 def test_hindi_detection():
     found = [iso for iso, _ in geo.detect("भारत और अमेरिका के बीच समझौता", "दिल्ली में बैठक")]
     assert found == ["IN", "US"]
     assert [iso for iso, _ in geo.detect("भारतीय टीम की जीत")] == ["IN"]
 
 
-def test_hindi_compare_bookmarks_digest(feed_server, make_user, monkeypatch):
-    sent = capture(monkeypatch)
+def test_hindi_compare_bookmarks(feed_server, make_user):
     admin = make_user("boss2@example.com", "admin")
     story = ("भारत ने नई रेल लाइन का उद्घाटन किया", "दिल्ली में अधिकारियों ने नई रेल परियोजना शुरू की।")
     FEEDS["/h1.xml"] = rss([(story[0], "https://a.example/h", story[1]),
@@ -79,17 +45,8 @@ def test_hindi_compare_bookmarks_digest(feed_server, make_user, monkeypatch):
     assert u.get("/api/users/me/bookmarks").json()["total"] == 0
 
     u.put("/api/users/me/countries", json={"countries": ["NP", "IN"]})
-    u.put("/api/users/me/preferences", json={"digest": True, "languages": ["en"]})
+    u.put("/api/users/me/preferences", json={"languages": ["en"]})
     assert u.get("/api/news").json()["items"] and all(a["language"] == "en" for a in u.get("/api/news").json()["items"])
-    db.q("UPDATE users SET email_verified=true WHERE id=%s", (u.uid,))
-    db.q("UPDATE settings SET value='0' WHERE key='digest_hour_utc'")
-    assert digest.due()
-    assert digest.send_all()["sent"] == 1 and not digest.due()  # once a day
-    assert sent[-1][0] == "saver@example.com"
-    t = token(sent)
-    assert u.post("/api/auth/unsubscribe", json={"token": t + "x"}).status_code == 422
-    assert u.post("/api/auth/unsubscribe", json={"token": t}).status_code == 200
-    assert db.val("SELECT digest FROM users WHERE id=%s", (u.uid,)) is False
 
 
 def test_review_window(client, make_user):

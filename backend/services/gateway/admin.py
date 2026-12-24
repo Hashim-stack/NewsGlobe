@@ -606,7 +606,6 @@ class Settings(BaseModel):
     classification_min_confidence: Optional[float] = Field(None, ge=0, le=1)
     max_items_per_feed: Optional[int] = Field(None, ge=1, le=200)
     review_window_minutes: Optional[int] = Field(None, ge=0, le=1440)
-    digest_hour_utc: Optional[int] = Field(None, ge=0, le=23)
     retention_days: Optional[int] = Field(None, ge=0, le=365)
 
 

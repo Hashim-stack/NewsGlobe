@@ -57,6 +57,21 @@ def create_admin(email, name):
     db.q("INSERT INTO audit_logs(admin_id,action,entity_type,entity_id) VALUES (%s,'admin.cli_create','user',%s)", (uid, str(uid)))
 
 
+def reset_password(email):
+    """For a reader or admin who forgot their password. The role stays as it is."""
+    user = db.one("SELECT id FROM users WHERE lower(email)=lower(%s)", (email,))
+    if not user:
+        sys.exit("No account with that email")
+    pw = sys.stdin.readline().rstrip("\n") if not sys.stdin.isatty() else getpass.getpass("New password: ")
+    if sys.stdin.isatty() and pw != getpass.getpass("Repeat password: "):
+        sys.exit("Passwords do not match")
+    problem = validate_password(pw)
+    if problem:
+        sys.exit(problem)
+    db.q("UPDATE users SET password_hash=%s, token_version=token_version+1 WHERE id=%s", (hash_password(pw), user["id"]))
+    print("Password changed. Earlier sessions are signed out.")
+
+
 def verify_sources():
     from services.collector.collect import test_feed
     ok = 0
@@ -82,6 +97,8 @@ if __name__ == "__main__":
     a = sub.add_parser("create-admin")
     a.add_argument("--email", required=True)
     a.add_argument("--name", default="Administrator")
+    sub.add_parser("reset-password").add_argument("--email", required=True)
     args = ap.parse_args()
     {"migrate": migrate, "seed": seed, "verify-sources": verify_sources, "collect": collect,
-     "create-admin": lambda: create_admin(args.email, args.name)}[args.cmd]()
+     "create-admin": lambda: create_admin(args.email, args.name),
+     "reset-password": lambda: reset_password(args.email)}[args.cmd]()

@@ -148,7 +148,6 @@ class Preferences(BaseModel):
     intl_discovery: Optional[bool] = None
     newspaper_view: Optional[bool] = None
     onboarded: Optional[bool] = None
-    digest: Optional[bool] = None
     languages: Optional[list[str]] = Field(None, max_length=20)
 
 
@@ -183,7 +182,7 @@ def put_prefs(body: Preferences, user=Depends(current_user)):
             c.execute("DELETE FROM user_publishers WHERE user_id=%s", (uid,))
             c.execute("""INSERT INTO user_publishers SELECT DISTINCT %s::int,name FROM news_sources
                          WHERE name=ANY(%s)""", (uid, body.publishers))
-        for field in ("intl_discovery", "newspaper_view", "onboarded", "digest", "languages"):  # fixed column names
+        for field in ("intl_discovery", "newspaper_view", "onboarded", "languages"):  # fixed column names
             value = getattr(body, field)
             if value is not None:
                 c.execute(f"UPDATE users SET {field}=%s WHERE id=%s", (value, uid))

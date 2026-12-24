@@ -299,7 +299,6 @@ const SETTINGS = {
   classification_min_confidence: ["Minimum CNN confidence", "Below this an article is left unclassified for review", 0.01],
   max_items_per_feed: ["Entries read per feed", "1 to 200", 1],
   review_window_minutes: ["Review window (minutes)", "New stories go live after this long unless you hide or delete them. 0 publishes at once.", 1],
-  digest_hour_utc: ["Digest send hour (UTC)", "0 to 23. 2 is 7:30 in India.", 1],
   retention_days: ["Keep news for (days)", "Older news is deleted automatically. Saved articles are kept. 0 keeps everything.", 1],
 };
 
