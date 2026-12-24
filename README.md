@@ -118,16 +118,8 @@ TensorFlow. Classification works; retraining must be done on your own computer.
 - Retraining runs on the collector's job worker, so collection waits until it finishes.
 - Reading time covers this site's article page only, not time spent on the publisher's site.
 
-## Forgotten passwords
-The app sends no email. Reset a password from a computer connected to the database:
-`python cli.py reset-password --email someone@example.com`
 
 ## Languages
 - Hindi: countries in Hindi headlines are detected and duplicates are compared within Hindi. The CNN is English only,
   so Hindi stories are uncategorised unless their feed has a category.
 - The app can be installed from the browser on `localhost` or over HTTPS.
-
-## Removed country
-Israel is switched off (migration 002): not selectable, no country page, no label on stories, its feed removed and
-articles from publishers based there hidden. Stories that mention it remain. An admin can switch it on again under
-Admin > Countries.
