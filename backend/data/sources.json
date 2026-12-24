@@ -1,0 +1,317 @@
+[
+ {
+  "name": "BBC News",
+  "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+  "website_url": "https://www.bbc.com/news",
+  "country": "GB",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "BBC News UK",
+  "rss_url": "https://feeds.bbci.co.uk/news/uk/rss.xml",
+  "website_url": "https://www.bbc.com/news/uk",
+  "country": "GB",
+  "language": "en",
+  "category": null,
+  "domestic": true
+ },
+ {
+  "name": "The Guardian",
+  "rss_url": "https://www.theguardian.com/world/rss",
+  "website_url": "https://www.theguardian.com",
+  "country": "GB",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "Sky News",
+  "rss_url": "https://feeds.skynews.com/feeds/rss/home.xml",
+  "website_url": "https://news.sky.com",
+  "country": "GB",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "The Hindu",
+  "rss_url": "https://www.thehindu.com/news/national/feeder/default.rss",
+  "website_url": "https://www.thehindu.com",
+  "country": "IN",
+  "language": "en",
+  "category": null,
+  "domestic": true
+ },
+ {
+  "name": "NDTV",
+  "rss_url": "https://feeds.feedburner.com/ndtvnews-top-stories",
+  "website_url": "https://www.ndtv.com",
+  "country": "IN",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "The Indian Express",
+  "rss_url": "https://indianexpress.com/section/india/feed/",
+  "website_url": "https://indianexpress.com",
+  "country": "IN",
+  "language": "en",
+  "category": null,
+  "domestic": true
+ },
+ {
+  "name": "CNN",
+  "rss_url": "http://rss.cnn.com/rss/edition.rss",
+  "website_url": "https://edition.cnn.com",
+  "country": "US",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "NPR",
+  "rss_url": "https://feeds.npr.org/1001/rss.xml",
+  "website_url": "https://www.npr.org",
+  "country": "US",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "The New York Times",
+  "rss_url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+  "website_url": "https://www.nytimes.com",
+  "country": "US",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "Gulf News",
+  "rss_url": "https://gulfnews.com/feed",
+  "website_url": "https://gulfnews.com",
+  "country": "AE",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "The National",
+  "rss_url": "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml",
+  "website_url": "https://www.thenationalnews.com",
+  "country": "AE",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "Khaleej Times",
+  "rss_url": "https://www.khaleejtimes.com/stories.rss",
+  "website_url": "https://www.khaleejtimes.com",
+  "country": "AE",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "CBC News",
+  "rss_url": "https://www.cbc.ca/webfeed/rss/rss-topstories",
+  "website_url": "https://www.cbc.ca/news",
+  "country": "CA",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "Global News",
+  "rss_url": "https://globalnews.ca/feed/",
+  "website_url": "https://globalnews.ca",
+  "country": "CA",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "ABC News Australia",
+  "rss_url": "https://www.abc.net.au/news/feed/51120/rss.xml",
+  "website_url": "https://www.abc.net.au/news",
+  "country": "AU",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "The Sydney Morning Herald",
+  "rss_url": "https://www.smh.com.au/rss/feed.xml",
+  "website_url": "https://www.smh.com.au",
+  "country": "AU",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "Deutsche Welle",
+  "rss_url": "https://rss.dw.com/rdf/rss-en-all",
+  "website_url": "https://www.dw.com",
+  "country": "DE",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "France 24",
+  "rss_url": "https://www.france24.com/en/rss",
+  "website_url": "https://www.france24.com/en",
+  "country": "FR",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "Al Jazeera",
+  "rss_url": "https://www.aljazeera.com/xml/rss/all.xml",
+  "website_url": "https://www.aljazeera.com",
+  "country": "QA",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "The Japan Times",
+  "rss_url": "https://www.japantimes.co.jp/feed/",
+  "website_url": "https://www.japantimes.co.jp",
+  "country": "JP",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "NHK",
+  "rss_url": "https://www3.nhk.or.jp/rss/news/cat0.xml",
+  "website_url": "https://www3.nhk.or.jp/news",
+  "country": "JP",
+  "language": "ja",
+  "category": null,
+  "domestic": true
+ },
+ {
+  "name": "CNA",
+  "rss_url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
+  "website_url": "https://www.channelnewsasia.com",
+  "country": "SG",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "News24",
+  "rss_url": "https://feeds.news24.com/articles/news24/TopStories/rss",
+  "website_url": "https://www.news24.com",
+  "country": "ZA",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "Dawn",
+  "rss_url": "https://www.dawn.com/feeds/home",
+  "website_url": "https://www.dawn.com",
+  "country": "PK",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "RTE News",
+  "rss_url": "https://www.rte.ie/feeds/rss/?index=/news/",
+  "website_url": "https://www.rte.ie/news",
+  "country": "IE",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "RNZ",
+  "rss_url": "https://www.rnz.co.nz/rss/national.xml",
+  "website_url": "https://www.rnz.co.nz",
+  "country": "NZ",
+  "language": "en",
+  "category": null,
+  "domestic": true
+ },
+ {
+  "name": "Yonhap News",
+  "rss_url": "https://en.yna.co.kr/RSS/news.xml",
+  "website_url": "https://en.yna.co.kr",
+  "country": "KR",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "South China Morning Post",
+  "rss_url": "https://www.scmp.com/rss/91/feed",
+  "website_url": "https://www.scmp.com",
+  "country": "HK",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "Premium Times",
+  "rss_url": "https://www.premiumtimesng.com/feed",
+  "website_url": "https://www.premiumtimesng.com",
+  "country": "NG",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "The Daily Star",
+  "rss_url": "https://www.thedailystar.net/frontpage/rss.xml",
+  "website_url": "https://www.thedailystar.net",
+  "country": "BD",
+  "language": "en",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "BBC News Hindi",
+  "rss_url": "https://feeds.bbci.co.uk/hindi/rss.xml",
+  "website_url": "https://www.bbc.com/hindi",
+  "country": "GB",
+  "language": "hi",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "NDTV India",
+  "rss_url": "https://feeds.feedburner.com/ndtvkhabar-latest",
+  "website_url": "https://ndtv.in",
+  "country": "IN",
+  "language": "hi",
+  "category": null,
+  "domestic": false
+ },
+ {
+  "name": "Amar Ujala",
+  "rss_url": "https://www.amarujala.com/rss/breaking-news.xml",
+  "website_url": "https://www.amarujala.com",
+  "country": "IN",
+  "language": "hi",
+  "category": null,
+  "domestic": true
+ },
+ {
+  "name": "DW Hindi",
+  "rss_url": "https://rss.dw.com/rdf/rss-hin-all",
+  "website_url": "https://www.dw.com/hi",
+  "country": "DE",
+  "language": "hi",
+  "category": null,
+  "domestic": false
+ }
+]

@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: newsglobe
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements-lite.txt
+    startCommand: cd backend && python cli.py migrate && uvicorn single:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /manifest.json
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: RPC_TOKEN
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: WORKER_POLL_SECONDS
+        value: "1800"
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "2525"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
