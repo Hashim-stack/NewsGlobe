@@ -1,5 +1,6 @@
 # NewsGlobe
 
+
 A multi-country news aggregator. Readers pick the countries they care about, and the homepage, search and
 recommendations follow that choice.
 
