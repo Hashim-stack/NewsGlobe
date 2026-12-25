@@ -7,6 +7,7 @@ import { lazy, StrictMode, Suspense, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useParams, useSearchParams } from "react-router-dom";
 import { Loading } from "./components/common";
+import BackToTop from "./components/BackToTop";
 import Header from "./components/Header";
 import Listing from "./components/Listing";
 import { AppProvider, useApp } from "./context";
@@ -41,6 +42,7 @@ function Site() {
       <Container maxWidth="lg" component="main" sx={{ pb: 6 }}>
         <Outlet />
       </Container>
+      <BackToTop />
     </>
   );
 }
